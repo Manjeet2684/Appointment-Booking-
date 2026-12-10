@@ -1,85 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f7fb" />
-  <title>CarePoint — Appointment Booking</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#f6f8f5"/>
+<title>CarePoint — Care that sees you</title>
+<meta name="description" content="Thoughtful, patient-first healthcare. Meet your doctor and book your CarePoint consultation."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./home.css"/>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">✚</span><span>carepoint<span class="brand-dot">.</span></span></a>
-      <div class="topbar-right"><span class="secure"><span class="secure-dot"></span> Secure patient portal</span><div class="avatar avatar-small">JD</div></div>
-    </header>
-
-    <main>
-      <section class="intro">
-        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR HEALTH, OUR PRIORITY</div>
-        <h1>Care that fits<br><span>your schedule.</span></h1>
-        <p class="intro-copy">Book your consultation in a few simple steps. Your doctor is ready to see you.</p>
-      </section>
-
-      <section class="booking-grid">
-        <article class="doctor-card">
-          <div class="doctor-cover"><div class="cover-orb orb-one"></div><div class="cover-orb orb-two"></div><span class="cover-label">FEATURED SPECIALIST</span>
-            <div class="doctor-photo" aria-label="Doctor profile illustration"><div class="doctor-head"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div><div class="neck"></div><div class="coat"></div><div class="shirt"></div></div></div>
-          </div>
-          <div class="doctor-info">
-            <div class="availability"><span></span> Available for consultation</div>
-            <h2>Dr. Aisha Mehta</h2>
-            <p class="specialty">General Physician <span>·</span> MBBS, MD</p>
-            <p class="doctor-bio">Dedicated to helping you feel your best with thoughtful, patient-first care.</p>
-            <div class="doctor-stats"><div><strong>8+</strong><span>Years experience</span></div><div><strong>4.9<span class="star">★</span></strong><span>Patient rating</span></div><div><strong>1.2k</strong><span>Consultations</span></div></div>
-            <div class="doctor-divider"></div>
-            <div class="detail-row"><span class="detail-icon">⌖</span><span>CarePoint Medical Centre, New Delhi</span></div>
-            <div class="detail-row"><span class="detail-icon">◷</span><span>Mon – Sat, 9:00 AM – 5:00 PM</span></div>
-          </div>
-        </article>
-
-        <article class="form-card">
-          <div class="form-heading"><div><div class="step-label">APPOINTMENT DETAILS</div><h2>Reserve your visit</h2></div><span class="step-count">01 <i>/ 01</i></span></div>
-          <div class="slot-banner"><div class="calendar-icon"><span>▦</span></div><div><small>SELECTED APPOINTMENT SLOT</small><strong>Friday, 18 December 2026</strong><span>10:30 AM – 11:00 AM <b>·</b> 30 minutes</span></div><span class="slot-check">✓</span></div>
-
-          <form id="bookingForm">
-            <div class="section-title"><span class="section-number">01</span><div><h3>Patient information</h3><p>Who is this appointment for?</p></div></div>
-            <div class="field-grid">
-              <label class="field full"><span>Full name</span><input id="patientName" name="patientName" value="Jordan Davis" required minlength="2" placeholder="Enter patient name" /></label>
-              <label class="field"><span>Email address</span><input id="patientEmail" name="patientEmail" type="email" value="jordan.davis@example.com" required placeholder="you@example.com" /></label>
-              <label class="field"><span>Phone number</span><input id="patientPhone" name="patientPhone" type="tel" value="+91 98765 43210" required placeholder="+91 00000 00000" /></label>
-              <label class="field full"><span>Reason for visit <em>(optional)</em></span><textarea id="reason" name="reason" rows="3" placeholder="Briefly describe your concern...">Routine health consultation</textarea></label>
-            </div>
-            <div class="section-title review-title"><span class="section-number">02</span><div><h3>Review & confirm</h3><p>One last check before you book.</p></div></div>
-            <div class="review-row"><div><span class="review-icon">♧</span><span>Consultation fee</span></div><strong>₹500.00</strong></div>
-            <div class="review-row"><div><span class="review-icon">◷</span><span>Appointment duration</span></div><strong>30 minutes</strong></div>
-            <button class="submit-button" id="bookButton" type="submit"><span>Confirm appointment</span><span class="button-arrow">→</span></button>
-            <p class="form-footnote"><span>♧</span> Your information is only used for this demo booking.</p>
-          </form>
-        </article>
-      </section>
-
-      <section class="api-panel" id="apiPanel">
-        <div class="api-head"><div><span class="api-pulse"></span><span class="api-kicker">LIVE API CONSOLE</span><h2>Behind the booking</h2></div><span class="demo-tag">DEMO MODE</span></div>
-        <p class="api-description">Watch the appointment request flow when you confirm your visit. This static demo simulates a REST API response in your browser.</p>
-        <div class="api-request"><span class="method">POST</span><code>/api/appointments</code><span class="request-state" id="requestState">Waiting for request</span></div>
-        <div class="api-code"><div class="code-top"><span><i></i><i></i><i></i> request.json</span><span>JSON</span></div><pre id="requestBody">{ 
-  "doctorId": "DOC-001",
-  "patientId": "PAT-001",
-  "appointmentDate": "2026-12-18",
-  "appointmentTime": "10:30",
-  "status": "PENDING"
-}</pre></div>
-        <div class="api-response"><div class="response-title"><span>RESPONSE</span><span id="responseStatus">—</span></div><pre id="responseBody">// API response will appear here after booking.</pre></div>
-        <div class="api-note"><span>ⓘ</span> No server or database is connected. The API request and response are simulated for presentation purposes.</div>
-      </section>
-      <section class="success-card" id="successCard" aria-live="polite" hidden><div class="success-check">✓</div><div><span class="success-eyebrow">APPOINTMENT CONFIRMED</span><h2>You're all booked, <span id="successName">Jordan</span>.</h2><p>Your appointment with Dr. Aisha Mehta is reserved for Friday, 18 December at 10:30 AM.</p><div class="confirmation-id">CONFIRMATION ID <strong id="confirmationId">APT-2026-001</strong></div></div><button id="resetButton" class="reset-button">Reset demo ↻</button></section>
-    </main>
-    <footer><span class="brand footer-brand"><span class="brand-mark">✚</span><span>carepoint<span class="brand-dot">.</span></span></span><span>Designed for better care. <b>·</b> Static demo experience</span></footer>
-  </div>
-  <script src="./script.js"></script>
-</body>
-</html>
+<header class="site-header"><a class="logo" href="./index.html"><span class="logo-mark">✳</span>carepoint<span>.</span></a><nav><a href="#approach">Our approach</a><a href="#care">Your care</a><a href="#doctor">Meet your doctor</a></nav><a class="nav-cta" href="./booking.html">Book an appointment <b>↗</b></a><button class="menu-toggle" aria-label="Open menu">☰</button></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow"><i></i> A MORE HUMAN KIND OF HEALTHCARE</div><h1>Care that sees<br/>the <em>whole you.</em></h1><p class="hero-lead">Good healthcare starts with being heard. At CarePoint, we make space for your questions, take time to understand your needs, and help you feel confident about your next step.</p><div class="hero-actions"><a class="primary-btn" href="./booking.html">Book your visit <span>↗</span></a><a class="text-link" href="#approach">Discover our approach <span>↓</span></a></div><div class="trust-strip"><div class="trust-avatars"><span>AM</span><span>JD</span><span>RK</span></div><div><strong>A little more care. Every time.</strong><small>Thoughtful support, one visit at a time.</small></div></div></div>
+ <div class="hero-art"><div class="art-glow"></div><div class="sun-disc"></div><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="plant plant-left"><i></i><i></i><i></i><b></b></div><div class="art-card card-note"><span class="note-icon">♡</span><div><strong>You're in good hands.</strong><small>Care built around you.</small></div></div><div class="portrait"><div class="portrait-hair"></div><div class="portrait-face"><i></i><i></i><b></b></div><div class="portrait-neck"></div><div class="portrait-coat"></div><div class="portrait-shirt"></div><div class="stethoscope"></div></div><div class="art-card card-rating"><span>★★★★★</span><strong>Care with a human touch</strong><small>Every conversation matters.</small></div><div class="sparkle s-one">✳</div><div class="sparkle s-two">✦</div></div>
+ <div class="hero-bottom"><span>01 — A BETTER WAY TO FEEL CARED FOR</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+</section>
+<section class="values section-pad" id="approach"><div class="section-intro"><div class="eyebrow"><i></i> THE CAREPOINT DIFFERENCE</div><h2>Healthcare should feel<br/>like <em>someone's got you.</em></h2><p>Because behind every appointment is a person, a story, and a reason to feel better. We keep that at the heart of everything.</p></div><div class="value-grid"><article class="value-card"><span class="value-no">01</span><div class="value-icon mint">♡</div><h3>We listen first.</h3><p>Your concerns deserve time and attention. We make room for the full conversation, not just a checklist.</p><a href="./booking.html">Talk to your doctor ↗</a></article><article class="value-card featured"><span class="value-no">02</span><div class="value-icon lavender">✳</div><h3>Care made clear.</h3><p>Health decisions can feel overwhelming. We explain things in a way that makes sense, so you can take your next step with confidence.</p><a href="./booking.html">Start with a visit ↗</a></article><article class="value-card"><span class="value-no">03</span><div class="value-icon peach">☼</div><h3>You're more than a visit.</h3><p>We believe care is personal. Your comfort, context, and wellbeing matter throughout your experience.</p><a href="#doctor">Meet your doctor ↗</a></article></div></section>
+<section class="care-band" id="care"><div class="care-art"><div class="care-circle"></div><div class="care-cross">✚</div><div class="care-caption">A moment to pause.<br/>A place to feel heard.</div></div><div class="care-copy"><div class="eyebrow light"><i></i> YOUR WELLBEING, AT THE CENTRE</div><h2>Small steps.<br/><em>Meaningful care.</em></h2><p>Whether it's a routine check-in or something that's been on your mind, taking the first step matters. We'll help you make sense of what's next, with practical guidance and a little more peace of mind.</p><ul><li><span>✓</span> A welcoming, judgement-free conversation</li><li><span>✓</span> Clear guidance you can act on</li><li><span>✓</span> A simple way to arrange your visit</li></ul><a class="light-btn" href="./booking.html">Let's get you started <b>↗</b></a></div></section>
+<section class="doctor-section section-pad" id="doctor"><div class="doctor-heading"><div><div class="eyebrow"><i></i> THE PERSON BEHIND THE CARE</div><h2>Meet your doctor.</h2><p>Experienced care, delivered with empathy and a listening ear.</p></div><a class="text-link desktop-link" href="./booking.html">Book with Dr. Mehta ↗</a></div><article class="doctor-feature"><div class="doctor-visual"><div class="doctor-halo"></div><div class="doctor-illustration"><div class="d-hair"></div><div class="d-face"><i></i><i></i><b></b></div><div class="d-neck"></div><div class="d-coat"></div><div class="d-shirt"></div></div><span class="doctor-visual-label">HERE WHEN YOU NEED US</span></div><div class="doctor-bio"><span class="availability"><i></i> AVAILABLE FOR CONSULTATION</span><h3>Dr. Aisha Mehta</h3><div class="doctor-qual">General Physician <span>·</span> MBBS, MD</div><p>Dr. Mehta believes good medicine begins with a good conversation. Her patient-first approach focuses on understanding your concerns, explaining your options, and making every visit feel a little less daunting.</p><div class="doctor-facts"><div><strong>8+</strong><small>Years experience</small></div><div><strong>4.9 <i>★</i></strong><small>Patient rating</small></div><div><strong>1.2k</strong><small>Consultations</small></div></div><a class="primary-btn" href="./booking.html">Book a consultation <span>↗</span></a></div></article></section>
+<section class="booking-cta"><div class="cta-orb"></div><div class="eyebrow light"><i></i> YOUR NEXT STEP STARTS HERE</div><h2>Make time for<br/><em>your health.</em></h2><p>One simple appointment can be the start of feeling more informed, supported, and cared for.</p><a class="light-btn" href="./booking.html">Book your appointment <b>↗</b></a><small>One doctor · One available demo slot · 30-minute consultation</small></section>
+</main>
+<footer class="site-footer"><a class="logo" href="./index.html"><span class="logo-mark">✳</span>carepoint<span>.</span></a><span>Care that sees the whole you.</span><span>© 2026 CarePoint <i>·</i> Demo experience</span></footer>
+<script src="./home.js"></script>
+</body></html>
