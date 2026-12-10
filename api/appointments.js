@@ -1,43 +1,12 @@
-// Vercel serverless function: POST /api/appointments
-// Demo-only endpoint: validates one fixed doctor and one fixed appointment slot.
-// It intentionally does not persist patient data to a database.
-export default async function handler(request, response) {
-  if (request.method !== "POST") {
-    response.setHeader("Allow", ["POST"]);
-    return response.status(405).json({ success: false, message: "Method not allowed. Use POST." });
-  }
-
-  const body = request.body || {};
-  const patient = body.patient || {};
-  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(patient.email || ""));
-  const validPhone = String(patient.phone || "").trim().length >= 7;
-
-  if (body.doctorId !== "DOC-001" ||
-      body.appointmentDate !== "2026-12-18" ||
-      body.appointmentTime !== "10:30" ||
-      !String(patient.name || "").trim() ||
-      !validEmail ||
-      !validPhone) {
-    return response.status(400).json({
-      success: false,
-      message: "Please provide valid patient details for the available appointment slot."
-    });
-  }
-
-  return response.status(201).json({
-    success: true,
-    message: "Appointment request accepted. This is a demo confirmation.",
-    appointmentId: "APT-" + Date.now().toString(36).toUpperCase(),
-    appointment: {
-      doctorId: "DOC-001",
-      doctorName: "Dr. Aisha Mehta",
-      patientId: "PAT-001",
-      patientName: patient.name.trim(),
-      appointmentDate: "2026-12-18",
-      appointmentTime: "10:30",
-      durationMinutes: 30,
-      status: "CONFIRMED"
-    },
-    demo: true
-  });
+const schedules={"DOC-001":["09:00","10:30","14:00","16:00"],"DOC-002":["09:30","11:00","14:30","16:30"],"DOC-003":["09:00","11:30","13:30","15:30"],"DOC-004":["10:00","12:00","14:00","17:00"]};
+const names={"DOC-001":"Dr. Aisha Mehta","DOC-002":"Dr. Rahul Sharma","DOC-003":"Dr. Priya Kapoor","DOC-004":"Dr. Arjun Verma"};
+const emailOK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||""));
+const validDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return false;const d=new Date(v+"T00:00:00Z"),t=new Date();t.setUTCHours(0,0,0,0);const max=new Date(t);max.setUTCDate(max.getUTCDate()+30);return !Number.isNaN(d.getTime())&&d>=t&&d<=max;};
+export default function handler(req,res){
+ res.setHeader("Cache-Control","no-store");
+ if(req.method==="GET")return res.status(501).json({success:false,message:"Appointments are browser-local in this demo. Use My Appointments to read localStorage; no server-side appointment database exists."});
+ if(req.method==="POST"){const b=req.body||{},p=b.patient||{};if(!schedules[b.doctorId]||!validDate(b.appointmentDate)||!schedules[b.doctorId].includes(b.appointmentTime)||!String(p.name||"").trim()||!emailOK(p.email)||String(p.phone||"").trim().length<7)return res.status(400).json({success:false,message:"Invalid doctor, date, slot, or patient details."});return res.status(201).json({success:true,message:"Booking request validated. The browser will save this appointment locally.",appointmentId:"APT-"+Date.now().toString(36).toUpperCase(),appointment:{doctorId:b.doctorId,doctorName:names[b.doctorId],appointmentDate:b.appointmentDate,appointmentTime:b.appointmentTime,durationMinutes:30,status:"CONFIRMED",patientName:String(p.name).trim(),patientEmail:String(p.email).trim().toLowerCase()},demo:true,persistence:"browser localStorage"});}
+ if(req.method==="PATCH"){const b=req.body||{};if(!b.appointmentId||!schedules[b.doctorId]||!validDate(b.appointmentDate)||!schedules[b.doctorId].includes(b.appointmentTime))return res.status(400).json({success:false,message:"Provide appointmentId and a valid new doctor, date, and slot."});return res.status(200).json({success:true,message:"Reschedule request validated; browser updates its local record.",appointmentId:b.appointmentId,appointment:{doctorId:b.doctorId,doctorName:names[b.doctorId],appointmentDate:b.appointmentDate,appointmentTime:b.appointmentTime,status:"CONFIRMED"},demo:true,persistence:"browser localStorage"});}
+ if(req.method==="DELETE"){const id=req.query?.id||req.body?.appointmentId;if(!id)return res.status(400).json({success:false,message:"Provide appointmentId as ?id= or in JSON body."});return res.status(200).json({success:true,message:"Cancellation request validated; browser marks its local record CANCELLED.",appointmentId:id,demo:true,persistence:"browser localStorage"});}
+ res.setHeader("Allow","GET, POST, PATCH, DELETE");return res.status(405).json({success:false,message:"Method not allowed."});
 }
